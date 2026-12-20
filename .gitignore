@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+bin/
+.DS_Store
+*.log
+.memsearch/

@@ -1,0 +1,41 @@
+{
+  "description": "memsearch-zcode: recall memories on every prompt, capture every turn",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${ZCODE_PLUGIN_ROOT}/hooks/user-prompt-submit.sh\"",
+            "timeoutMs": 12000,
+            "onError": "allow"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${ZCODE_PLUGIN_ROOT}/hooks/stop.sh\"",
+            "timeoutMs": 10000,
+            "onError": "allow"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${ZCODE_PLUGIN_ROOT}/hooks/session-start.sh\"",
+            "timeoutMs": 10000,
+            "onError": "allow"
+          }
+        ]
+      }
+    ]
+  }
+}
